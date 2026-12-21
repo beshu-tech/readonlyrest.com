@@ -2,52 +2,48 @@
  * Plain-text copies of FAQ content for JSON-LD.
  *
  * Why a separate file: Google's FAQPage schema requires plain strings, but the
- * UI version has JSX with <strong>, <a>, code spans, etc. Rather than stripping
- * JSX at runtime (fragile), we keep parallel plain-text versions here.
+ * UI version has JSX with <a> links. Rather than stripping JSX at runtime
+ * (fragile), we keep parallel plain-text versions here.
  *
  * Rule of thumb: edit the JSX in Faq.tsx / FaqProduct.tsx, then update the
- * matching string below. Keep wording close so users see what search engines see.
+ * matching string below. Keep wording identical so users see what search engines see.
  */
 
 import type { FaqPair } from './schema';
 
-/** FAQ on the homepage — Commercial tab. */
-export const HOME_COMMERCIAL_FAQ: readonly FaqPair[] = [
-  {
-    q: 'Why a subscription?',
-    a: 'Because security is a process, not a product. New builds with fixed vulnerabilities and new features ship every 3–4 weeks.',
-  },
+/** FAQ on the homepage. Mirrors the FAQ array in components/home/Faq.tsx. */
+export const HOME_FAQ: readonly FaqPair[] = [
   {
     q: 'Is there a free trial?',
-    a: 'Yes — four weeks, extendable on request. Free solution architecture and technical assistance throughout validation.',
+    a: 'Yes, four weeks. If you need more time to finish your PoC, just ask and we will extend it. We also help with architecture and configuration during your trial at no cost.',
   },
   {
-    q: 'The Elasticsearch plugin is GPLv3 — intentional?',
-    a: 'Yes. If it is too restrictive, go for the Embed contract. If you depend on an open-source security tool commercially, it is in your interest to keep it maintained. See it as mandatory sponsorship.',
+    q: 'Do I need both the Elasticsearch and Kibana plugins?',
+    a: 'If you use Kibana or want multitenancy and SSO, yes. Install the Elasticsearch plugin along with our universal Kibana plugin, and keep their version numbers aligned.',
   },
   {
-    q: 'Does ReadonlyREST comply with Elastic License 2.0?',
-    a: 'Yes, absolutely. And we demand that all users comply with it too.',
-  },
-];
-
-/** FAQ on the homepage — Product tab. */
-export const HOME_PRODUCT_FAQ: readonly FaqPair[] = [
-  {
-    q: 'Do I need to install both Elasticsearch and Kibana plugins?',
-    a: 'If you use Kibana — or want authentication, multi-user or multi-tenancy — yes. Install our universal Kibana plugin. You can test PRO and Enterprise with a trial activation key.',
-  },
-  {
-    q: 'Do you support older versions (Elastic stack < 7.0.0)?',
-    a: 'Yes, but only for paying customers. Oldest supported is 6.0.0. Keep plugin versions aligned between Kibana and Elasticsearch.',
+    q: 'Why a yearly subscription?',
+    a: 'Security is ongoing work, not a box you buy once and forget. Subscriptions fund steady releases every 3 to 4 weeks with security fixes, new features, and compatibility for new Elastic versions.',
   },
   {
     q: 'Do all the latest Kibana apps work?',
-    a: 'The majority. A few of the newest ones are not there yet — we are improving compatibility continuously.',
+    a: 'The majority do. A few of the newest apps are not supported yet, and we keep expanding compatibility with every release.',
   },
   {
-    q: 'Will new features work in older Elastic stack versions?',
-    a: 'Yes. New features work on all Elasticsearch ≥ 6.0.0 and all Kibana ≥ 7.9.0.',
+    q: 'Do you support older Elastic versions?',
+    a: 'Yes, paying customers get support back to Elastic Stack 6.0.0. Remember to keep plugin versions aligned between Elasticsearch and Kibana.',
+  },
+  {
+    q: 'Do new features work on older Elastic versions?',
+    a: 'Yes. New features ship for all Elasticsearch 6.0.0+ and Kibana 7.9.0+ versions.',
+  },
+  {
+    q: 'Why is the free Elasticsearch plugin under GPLv3?',
+    a: 'If your commercial product relies on an open source security plugin, keeping it well maintained protects your business too. When GPLv3 does not fit your product, pick our Commercial Embed license instead.',
+  },
+  {
+    q: 'Does ReadonlyREST comply with Elastic License 2.0?',
+    a: 'Yes, completely. We also ask all of our users to stay compliant with Elastic License 2.0.',
   },
 ];
 
@@ -71,8 +67,5 @@ export const DOWNLOAD_FAQ: readonly FaqPair[] = [
   },
 ];
 
-/** Combined homepage FAQ for JSON-LD (both tabs — Google sees all). */
-export const HOME_ALL_FAQ: readonly FaqPair[] = [
-  ...HOME_COMMERCIAL_FAQ,
-  ...HOME_PRODUCT_FAQ,
-];
+/** Homepage FAQ for JSON-LD. */
+export const HOME_ALL_FAQ: readonly FaqPair[] = HOME_FAQ;

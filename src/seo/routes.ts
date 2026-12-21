@@ -10,7 +10,13 @@
  * OG tags and JSON-LD — not the homepage defaults.
  */
 
-import { HOME_ALL_FAQ } from './faqContent';
+import {
+  HOME_DESCRIPTION,
+  HOME_IMAGE_ALT,
+  HOME_JSON_LD,
+  HOME_KEYWORDS,
+  HOME_TITLE,
+} from './homeSeo';
 import {
   DEFAULT_OG_IMAGE,
   LOGO_URL,
@@ -22,7 +28,6 @@ import {
   breadcrumbSchema,
   faqSchema,
   organizationSchema,
-  reviewSchema,
   softwareApplicationSchema,
   webPageSchema,
   websiteSchema,
@@ -57,11 +62,6 @@ export interface RouteMeta {
   jsonLd: readonly unknown[];
 }
 
-const HOME_TITLE =
-  'ReadonlyREST — Security & multi-tenancy for Elasticsearch and Kibana';
-const HOME_DESCRIPTION =
-  'Pure Elasticsearch and Kibana with authentication, authorization, audit and multi-tenancy. Fit 1000+ tenants in one cluster. Free four-week trial.';
-
 const DOWNLOAD_TITLE =
   'Download ReadonlyREST — free Elasticsearch & Kibana security plugin';
 const DOWNLOAD_DESCRIPTION =
@@ -84,55 +84,6 @@ const DOWNLOAD_FAQ: readonly FaqPair[] = [
     q: "Kibana and Elasticsearch versions don't match?",
     a: 'Plugin versions must match the Kibana or Elasticsearch version exactly. Use our universal Kibana plugin to decouple plugin version from Kibana version.',
   },
-];
-
-const homeBreadcrumbs: readonly Crumb[] = [{ name: 'Home', url: '/' }];
-
-const homeJsonLd: readonly unknown[] = [
-  organizationSchema(),
-  websiteSchema(),
-  softwareApplicationSchema(),
-  webPageSchema({
-    url: '/',
-    name: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    image: '/images/hero-deer.png',
-    breadcrumbs: homeBreadcrumbs,
-  }),
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${SITE_URL}/#product-reviews`,
-    name: 'ReadonlyREST for Elasticsearch and Kibana',
-    image: abs('/images/hero-deer.png'),
-    description:
-      'Enterprise security plugin for the Elastic stack — authentication, authorization, audit and multi-tenancy.',
-    brand: { '@type': 'Brand', name: SITE_NAME },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5',
-      reviewCount: '3',
-      bestRating: '5',
-    },
-    review: [
-      reviewSchema({
-        body: 'ReadonlyREST gave us proper multi-tenancy in Kibana — hundreds of teams, one cluster, no surprises.',
-        author: 'Frédéric',
-        organization: 'Research Institution',
-      }),
-      reviewSchema({
-        body: 'Install was an afternoon. LDAP-backed access control across every index, documented and testable.',
-        author: 'Justin',
-        organization: 'Fortune 500 Bank',
-      }),
-      reviewSchema({
-        body: 'Support is the people who wrote the code. Every ticket landed with a real answer.',
-        author: 'Pierre',
-        organization: 'Public Sector',
-      }),
-    ],
-  },
-  faqSchema(HOME_ALL_FAQ),
 ];
 
 const downloadBreadcrumbs: readonly Crumb[] = [
@@ -194,11 +145,9 @@ export const ROUTES: readonly RouteMeta[] = [
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     image: '/images/hero-deer.png',
-    imageAlt:
-      'ReadonlyREST — a deer standing alert, symbolizing vigilant Elasticsearch security',
-    keywords:
-      'Elasticsearch security, Kibana security, Elastic stack authentication, LDAP, SAML, Kibana multi-tenancy, ReadonlyREST, ECK security, Elasticsearch plugin',
-    jsonLd: homeJsonLd,
+    imageAlt: HOME_IMAGE_ALT,
+    keywords: HOME_KEYWORDS,
+    jsonLd: HOME_JSON_LD,
   },
   {
     path: '/download',

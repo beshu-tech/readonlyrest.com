@@ -29,7 +29,12 @@ type IconName =
   | 'info'
   | 'chat'
   | 'copy'
-  | 'terminal';
+  | 'terminal'
+  | 'database'
+  | 'arrow-down'
+  | 'chevron-down'
+  | 'package'
+  | 'history';
 
 type Props = Omit<SVGProps<SVGSVGElement>, 'name'> & {
   name: IconName;
@@ -205,6 +210,29 @@ const PATHS: Record<IconName, JSX.Element> = {
     <>
       <rect x="3" y="4" width="18" height="16" rx="2" />
       <path d="M7 9l3 3-3 3M13 15h4" />
+    </>
+  ),
+  database: (
+    <>
+      <ellipse cx="12" cy="5" rx="8" ry="3" />
+      <path d="M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+      <path d="M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7" />
+    </>
+  ),
+  'arrow-down': <path d="M12 4v16M5 13l7 7 7-7" />,
+  'chevron-down': <path d="m6 9 6 6 6-6" />,
+  package: (
+    <>
+      <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
+      <path d="M12 22V12" />
+      <path d="m3 7 9 5 9-5" />
+    </>
+  ),
+  history: (
+    <>
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M12 7v5l4 2" />
     </>
   ),
 };
